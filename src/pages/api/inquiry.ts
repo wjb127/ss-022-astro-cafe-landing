@@ -1,21 +1,23 @@
 import type { APIRoute } from "astro";
+import { env } from "cloudflare:workers";
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   try {
     const { name, phone, message } = await request.json();
 
     if (!name || !phone) {
-      return new Response(JSON.stringify({ error: "이름과 연락처는 필수입니다." }), {
-        status: 400,
-        headers: { "Content-Type": "application/json" },
-      });
+      return new Response(
+        JSON.stringify({ error: "이름과 연락처는 필수입니다." }),
+        { status: 400, headers: { "Content-Type": "application/json" } },
+      );
     }
 
-    // D1 바인딩이 있으면 DB에 저장
-    const db = (locals as App.Locals).runtime?.env?.DB;
+    const db = env.DB;
     if (db) {
       await db
-        .prepare("INSERT INTO inquiries (name, phone, message) VALUES (?, ?, ?)")
+        .prepare(
+          "INSERT INTO inquiries (name, phone, message) VALUES (?, ?, ?)",
+        )
         .bind(name, phone, message || "")
         .run();
     }
@@ -26,9 +28,12 @@ export const POST: APIRoute = async ({ request, locals }) => {
     });
   } catch (error) {
     console.error("Inquiry API error:", error);
-    return new Response(JSON.stringify({ error: "서버 오류가 발생했습니다." }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" },
-    });
+    return new Response(
+      JSON.stringify({
+        error: "서버 오류가 발생했습니다.",
+        detail: String(error),
+      }),
+      { status: 500, headers: { "Content-Type": "application/json" } },
+    );
   }
 };

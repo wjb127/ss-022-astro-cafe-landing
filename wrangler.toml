@@ -4,4 +4,4 @@ compatibility_date = "2024-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "cafe-db"
-database_id = "placeholder-id"
+database_id = "42469155-cb13-4214-bcc0-fbce25b5fd65"
