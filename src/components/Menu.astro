@@ -1,0 +1,94 @@
+---
+const categories = [
+  {
+    name: "커피",
+    items: [
+      {
+        name: "에티오피아 예가체프",
+        desc: "과일향과 꽃향이 조화로운 싱글 오리진",
+        price: "5,500",
+      },
+      {
+        name: "브릭하우스 블렌드",
+        desc: "고소하고 묵직한 시그니처 블렌드",
+        price: "5,000",
+      },
+      {
+        name: "콜드브루",
+        desc: "18시간 저온 추출, 부드러운 풍미",
+        price: "5,500",
+      },
+      {
+        name: "카페 라떼",
+        desc: "풍부한 에스프레소와 실크 같은 우유",
+        price: "5,500",
+      },
+    ],
+  },
+  {
+    name: "베이커리",
+    items: [
+      {
+        name: "크루아상",
+        desc: "프랑스산 버터로 72겹 접어 구운",
+        price: "4,500",
+      },
+      {
+        name: "사워도우 브레드",
+        desc: "천연 발효종으로 24시간 숙성",
+        price: "8,000",
+      },
+      {
+        name: "시나몬롤",
+        desc: "매일 아침 한정 수량, 크림치즈 글레이즈",
+        price: "5,000",
+      },
+      {
+        name: "바나나 브레드",
+        desc: "유기농 바나나와 호두, 촉촉한 식감",
+        price: "4,000",
+      },
+    ],
+  },
+];
+---
+
+<section id="menu" class="py-20 md:py-28 bg-white">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-16">
+      <p
+        class="text-secondary text-sm font-medium tracking-[0.2em] uppercase mb-3"
+      >
+        Menu
+      </p>
+      <h2 class="text-3xl md:text-4xl font-bold text-primary">
+        오늘의 메뉴
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 md:gap-16">
+      {
+        categories.map((cat) => (
+          <div>
+            <h3 class="text-xl font-bold text-primary mb-6 pb-3 border-b-2 border-secondary/30">
+              {cat.name}
+            </h3>
+            <div class="space-y-6">
+              {cat.items.map((item) => (
+                <div class="flex justify-between items-start gap-4">
+                  <div>
+                    <h4 class="font-semibold text-text">{item.name}</h4>
+                    <p class="text-sm text-text-muted mt-1">{item.desc}</p>
+                  </div>
+                  <span class="text-accent font-bold whitespace-nowrap">
+                    {item.price}원
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

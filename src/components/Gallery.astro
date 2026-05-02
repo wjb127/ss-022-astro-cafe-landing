@@ -1,0 +1,63 @@
+---
+const images = [
+  {
+    src: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80",
+    alt: "라떼 아트",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1558303926-f6d3d3fc4a39?w=600&q=80",
+    alt: "크루아상",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80",
+    alt: "카페 외관",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600&q=80",
+    alt: "카페 인테리어",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80",
+    alt: "테이블 세팅",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1504753793650-d4a2b783c15e?w=600&q=80",
+    alt: "원두 로스팅",
+  },
+];
+---
+
+<section id="gallery" class="py-20 md:py-28 bg-white">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-16">
+      <p
+        class="text-secondary text-sm font-medium tracking-[0.2em] uppercase mb-3"
+      >
+        Gallery
+      </p>
+      <h2 class="text-3xl md:text-4xl font-bold text-primary">
+        브릭하우스의 일상
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+      {
+        images.map((img, i) => (
+          <div
+            class:list={[
+              "overflow-hidden rounded-xl group aspect-square",
+              i === 0 && "md:row-span-2 md:aspect-auto md:h-full",
+            ]}
+          >
+            <img
+              src={img.src}
+              alt={img.alt}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-primary text-white/70 py-12">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="grid md:grid-cols-3 gap-8 mb-8">
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">Brickhouse</h3>
+        <p class="text-sm leading-relaxed">
+          매일 갓 구운 빵과 핸드드립 커피.<br />
+          따뜻한 공간에서 특별한 한 잔을 만나보세요.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold mb-4">영업시간</h4>
+        <ul class="space-y-2 text-sm">
+          <li>평일: 07:00 - 22:00</li>
+          <li>주말: 08:00 - 22:00</li>
+          <li>공휴일: 09:00 - 21:00</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold mb-4">오시는 길</h4>
+        <address class="not-italic text-sm space-y-2">
+          <p>서울특별시 강남구 테헤란로 123</p>
+          <p>
+            <a href="tel:02-1234-5678" class="hover:text-secondary transition-colors">
+              02-1234-5678
+            </a>
+          </p>
+          <p>
+            <a
+              href="mailto:hello@brickhouse.cafe"
+              class="hover:text-secondary transition-colors"
+            >
+              hello@brickhouse.cafe
+            </a>
+          </p>
+        </address>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-8 text-center text-xs">
+      <p>&copy; {currentYear} Brickhouse Cafe. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
